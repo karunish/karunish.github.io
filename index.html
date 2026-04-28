@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>karunish — Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #181818;
+      --surface:  #222222;
+      --border:   #333333;
+      --accent:   #c10000;
+      --accent2:  #e84040;
+      --text:     #e0e0e0;
+      --muted:    #999999;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.6;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(24, 24, 24, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 2rem;
+    }
+
+    nav .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--accent2);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.8rem;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 5rem 1.5rem 4rem;
+      gap: 1rem;
+    }
+
+    .hero img.banner {
+      width: min(70%, 640px);
+      border-radius: 12px;
+      box-shadow: 0 0 40px rgba(0,0,0,0.7);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+    }
+
+    .hero h3 {
+      font-size: clamp(0.95rem, 2vw, 1.15rem);
+      color: var(--muted);
+      font-weight: 400;
+      max-width: 540px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1.3rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: filter 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn:hover { filter: brightness(1.15); transform: translateY(-2px); }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    section + section { border-top: 1px solid var(--border); }
+
+    h2.section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2.section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      margin-left: 0.5rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .contact-list li a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-list li a:hover { color: var(--accent2); }
+
+    .contact-list .icon-badge {
+      width: 32px;
+      height: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.85rem;
+      transition: border-color 0.2s;
+    }
+
+    .skill-chip:hover { border-color: var(--accent); }
+
+    .skill-chip img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    /* ── LISTS (learning / collab) ── */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .bullet-list li::before {
+      content: '▸';
+      color: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .project-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 24px rgba(193, 0, 0, 0.18);
+    }
+
+    .project-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .project-card h3 i { color: var(--accent2); font-size: 0.85rem; }
+
+    .project-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .lang-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* language colours (subset) */
+    .lang-Python     { background: #3572A5; }
+    .lang-JavaScript { background: #f1e05a; }
+    .lang-TypeScript { background: #2b7489; }
+    .lang-Java       { background: #b07219; }
+    .lang-HTML       { background: #e34c26; }
+    .lang-CSS        { background: #563d7c; }
+    .lang-Kotlin     { background: #A97BFF; }
+    .lang-Cpp        { background: #f34b7d; }
+    .lang-default    { background: #555; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--muted); }
+    footer a:hover { color: var(--text); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      nav { padding: 0.65rem 1rem; }
+      nav ul { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAV ── -->
+  <nav>
+    <a class="logo" href="#">karunish</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="hero">
+    <img
+      class="banner"
+      src="https://github.com/user-attachments/assets/d1f03e83-e767-471f-8fe4-6cdcfeb1f4e4"
+      alt="night banner"
+    />
+    <h1>Hello, you've reached karunish.</h1>
+    <h3>Second-Year B.Sc. Computer Science (AI) Student at Heriot-Watt University, Dubai</h3>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="https://github.com/karunish/karunish/raw/refs/heads/main/KARUNISH%20CV.docx" download>
+        <i class="fas fa-download"></i> Download CV
+      </a>
+      <a class="btn btn-outline" href="https://github.com/karunish" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <section id="about">
+    <h2 class="section-title">👤 About Me</h2>
+    <p style="font-size:0.97rem; color:var(--muted); max-width:640px;">
+      I'm a second-year Computer Science (AI) student passionate about building things — from full-stack web apps
+      and mobile apps to embedded systems and IoT devices. I'm always looking to collaborate on open-source
+      projects and learn from the community. Feel free to connect with me or check out my work!
+    </p>
+
+    <div style="margin-top:1.6rem; display:flex; flex-direction:column; gap:1.4rem;">
+      <div>
+        <h3 style="font-size:1rem; margin-bottom:0.6rem; color:var(--accent2);">📚 Currently Learning</h3>
+        <ul class="bullet-list">
+          <li>Full-stack web development</li>
+          <li>Embedded systems and IoT</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:1rem; margin-bottom:0.6rem; color:var(--accent2);">🤝 Looking to Collaborate On</h3>
+        <ul class="bullet-list">
+          <li>Open-source projects related to AI and machine learning</li>
+          <li>Web development initiatives</li>
+          <li>Embedded systems and IoT projects</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ── -->
+  <section id="contact">
+    <h2 class="section-title">📳 How to Actually Reach Me</h2>
+    <ul class="contact-list">
+      <li>
+        <a href="mailto:karunishram.athi@gmail.com">
+          <span class="icon-badge"><i class="fas fa-envelope"></i></span>
+          karunishram.athi@gmail.com
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/karunishram-athi/" target="_blank" rel="noopener noreferrer">
+          <span class="icon-badge"><i class="fab fa-linkedin"></i></span>
+          karunishram-athi
+        </a>
+      </li>
+      <li>
+        <a href="https://instagram.com/karunishh" target="_blank" rel="noopener noreferrer">
+          <span class="icon-badge"><i class="fab fa-instagram"></i></span>
+          @karunishh
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── SKILLS ── -->
+  <section id="skills">
+    <h2 class="section-title">🛠️ Languages &amp; Tools</h2>
+    <div class="skills-grid">
+
+      <div class="skill-chip">
+        <img src="https://cdn.worldvectorlogo.com/logos/arduino-1.svg" alt="Arduino" />
+        Arduino
+      </div>
+      <div class="skill-chip">
+        <img src="https://www.vectorlogo.zone/logos/gnu_bash/gnu_bash-icon.svg" alt="Bash" />
+        Bash
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" alt="C++" />
+        C++
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg" alt="CSS3" />
+        CSS3
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" alt="Docker" />
+        Docker
+      </div>
+      <div class="skill-chip">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma" />
+        Figma
+      </div>
+      <div class="skill-chip">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg" alt="Canva" />
+        Canva
+      </div>
+      <div class="skill-chip">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" alt="Raspberry Pi" />
+        Raspberry Pi
+      </div>
+      <div class="skill-chip">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="VS Code" />
+        VS Code
+      </div>
+      <div class="skill-chip">
+        <img src="https://www.vectorlogo.zone/logos/git-scm/git-scm-icon.svg" alt="Git" />
+        Git
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg" alt="HTML5" />
+        HTML5
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" alt="Java" />
+        Java
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" alt="JavaScript" />
+        JavaScript
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/linux/linux-original.svg" alt="Linux" />
+        Linux
+      </div>
+      <div class="skill-chip">
+        <img src="https://www.vectorlogo.zone/logos/mariadb/mariadb-icon.svg" alt="MariaDB" />
+        MariaDB
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" alt="MongoDB" />
+        MongoDB
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" alt="Node.js" />
+        Node.js
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/2ae2a900d2f041da66e950e4d48052658d850630/icons/pandas/pandas-original.svg" alt="Pandas" />
+        Pandas
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" alt="PHP" />
+        PHP
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" alt="Python" />
+        Python
+      </div>
+      <div class="skill-chip">
+        <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" alt="React" />
+        React
+      </div>
+      <div class="skill-chip">
+        <img src="https://seaborn.pydata.org/_images/logo-mark-lightbg.svg" alt="Seaborn" />
+        Seaborn
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ── -->
+  <section id="projects">
+    <h2 class="section-title">🚀 Projects</h2>
+    <div class="projects-grid">
+
+      <a class="project-card" href="https://github.com/karunish/esp32-hud-app" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> esp32-hud-app</h3>
+        <p>A simple (and maybe janky) ESP32 HUD Companion app</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-Kotlin"></span> Kotlin</span>
+          <span><i class="fas fa-star"></i> 1</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/Pulse-OS" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> Pulse-OS</h3>
+        <p>Pulse OS — ESP32 Firmware (not standalone)</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-Cpp"></span> C++</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/esp32-hud" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> esp32-hud</h3>
+        <p>ESP32 HUD firmware — display companion for the HUD companion app</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-Cpp"></span> C++</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/veritas-app" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> veritas-app</h3>
+        <p>A chit fund app.</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-TypeScript"></span> TypeScript</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/tp-home" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> tp-home</h3>
+        <p>Personal browser home page with a circle-icon launcher</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-HTML"></span> HTML</span>
+          <span><i class="fas fa-star"></i> 1</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/DuneAir" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> DuneAir</h3>
+        <p>JavaScript project</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-JavaScript"></span> JavaScript</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/weird-blackjack" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> weird-blackjack</h3>
+        <p>A quirky Blackjack game implementation in Java</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-Java"></span> Java</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/simple-shoppingcart" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> simple-shoppingcart</h3>
+        <p>A simple shopping cart implementation in Java</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-Java"></span> Java</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/esp32-st7735S-test" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> esp32-st7735S-test</h3>
+        <p>A quick test for the ESP32-WROOM Dev board and the ST7735S display</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-Cpp"></span> C++</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/pwm-display-test" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> pwm-display-test</h3>
+        <p>A small test for PWM on the ST7735S display and ESP32</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-Cpp"></span> C++</span>
+        </div>
+      </a>
+
+      <a class="project-card" href="https://github.com/karunish/ctos-boot-s10" target="_blank" rel="noopener noreferrer">
+        <h3><i class="fas fa-code-branch"></i> ctos-boot-s10</h3>
+        <p>WatchDogs 1 inspired boot splash screen for the Samsung S10+</p>
+        <div class="project-meta">
+          <span><span class="lang-dot lang-default"></span> Other</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>
+      Built by <a href="https://github.com/karunish" target="_blank" rel="noopener noreferrer">karunish</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:karunishram.athi@gmail.com">karunishram.athi@gmail.com</a>
+    </p>
+  </footer>
+
+</body>
+</html>
